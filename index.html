@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Подарок для тебя</title>
+<meta name="claude:search" content="Новогодняя открытка-сайт с подарком и двумя кнопками. После открытия появляется ёлка из слов, гирлянды и салюты из букв.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark}
+html,body{margin:0;height:100%;background:#4a0718;color:#f6f1ff;font-family:Nunito,system-ui,sans-serif;overflow:hidden}
+.s{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
+.s[hidden],canvas[hidden]{display:none}
+p{font-size:20px;line-height:1.5;margin:18px 0 28px}
+.big{font-size:110px;line-height:1.2}
+.gift{font-size:80px;animation:w 2.4s ease-in-out infinite}
+@keyframes w{0%,80%,100%{transform:none}85%{transform:rotate(-9deg)}92%{transform:rotate(9deg)}}
+button{box-shadow:0 5px 0 #0005,inset 0 1px 0 #fff8;transition:transform .12s;font:700 17px Nunito,system-ui,sans-serif;border:0;border-radius:30px;padding:14px 28px;margin:6px;cursor:pointer;background:linear-gradient(#ffe29a,#f5b83d);color:#4a0718}
+button+button{background:#ffffff1c;color:#fff;border:1px solid #fff6}button:active{transform:translateY(4px) scale(.96);box-shadow:none}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){.gift{animation:none}}
+.big{display:inline-block;border-radius:50%;animation:pop .5s cubic-bezier(.2,2,.4,1),mad .45s .5s 6 ease-in-out;filter:drop-shadow(0 0 24px #ff3b1f)}
+@keyframes pop{from{transform:scale(0)}}
+@keyframes mad{0%,100%{transform:none}20%{transform:translateX(-9px) rotate(-12deg) scale(1.15,.9)}50%{transform:translateY(-14px) scale(.92,1.14)}80%{transform:translateX(9px) rotate(12deg) scale(1.15,.9)}}
+.a{position:relative}.a i{position:absolute;top:0;font-style:normal;font-size:38px;animation:puff .8s infinite}
+.a i+i{left:-25px}.a i:first-of-type{right:-25px}
+@keyframes puff{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-55px) scale(1.5)}}
+.fr{position:fixed;inset:calc(9px + env(safe-area-inset-top,0px)) 9px calc(9px + env(safe-area-inset-bottom,0px));border:2px solid #e8b54a;border-radius:22px;box-shadow:inset 0 0 0 4px #4a0718,inset 0 0 0 5px #e8b54a99,0 0 18px #e8b54a66,inset 0 0 50px #0006;pointer-events:none;z-index:2}
+.fr b{position:absolute;font:30px/1 serif;color:#ffe29a;text-shadow:0 0 10px #ffc34d;background:#4a0718;border-radius:50%;padding:3px;animation:tw 2.5s infinite alternate}
+.fr b:nth-child(1){top:-8px;left:-7px}.fr b:nth-child(2){top:-8px;right:-7px}.fr b:nth-child(3){bottom:-8px;left:-7px}.fr b:nth-child(4){bottom:-8px;right:-7px}
+@keyframes tw{to{opacity:.55;transform:rotate(60deg)}}
+.sn{position:fixed;top:-30px;color:#fff;pointer-events:none;z-index:1;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(40px,110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.sn{display:none}}
+</style>
+</head>
+<body>
+<div class="s" id="a">
+  <div class="gift">🎁</div>
+  <p>С Новым годом!<br>Вот мой подарок</p>
+  <div><button id="yes">Открыть</button><button id="no">Не открывать</button></div>
+</div>
+<div class="s" id="b" hidden><div class="a"><div class="big">😡</div><i>💢</i><i>💨</i></div><p>Тогда сам открою!</p></div>
+<canvas id="f" hidden></canvas><canvas id="c" hidden></canvas>
+<script>
+const $=i=>document.getElementById(i);
+$('yes').onclick=show;
+$('no').onclick=()=>{$('a').hidden=true;$('b').hidden=false;setTimeout(show,3200)};
+function show(){
+  $('a').hidden=$('b').hidden=true;
+  const c=$('c'),f=$('f');c.hidden=f.hidden=false;
+  const x=c.getContext('2d'),y=f.getContext('2d');let W,H;
+  function size(){const d=devicePixelRatio||1;W=innerWidth;H=innerHeight;for(const e of[c,f]){e.width=W*d;e.height=H*d;e.getContext('2d').setTransform(d,0,0,d,0,0)}}
+  size();onresize=size;
+  const pre=document.createElement('pre');
+  pre.style.cssText='position:fixed;left:24px;right:24px;bottom:calc(22px + env(safe-area-inset-bottom,0px));height:75px;margin:0;padding:28px 12px 8px;background:radial-gradient(circle at 14px 13px,#ff5f57 5px,transparent 6px),radial-gradient(circle at 30px 13px,#febc2e 5px,transparent 6px),radial-gradient(circle at 46px 13px,#28c840 5px,transparent 6px),linear-gradient(#3c3f41 26px,#1e1f22 26px);border:1px solid #555a;border-radius:10px;box-shadow:0 8px 20px #0008;font:12px/15px monospace;color:#a9dc76;text-align:left;overflow:hidden;white-space:pre;pointer-events:none;z-index:1';
+  document.body.appendChild(pre);
+  const code=`from love import Аня\n\nwhile новый_год:\n    ёлка.зажечь(гирлянда)\n    небо.салют('♥')\n    Аня.обнять(крепко=True)\n\nprint('2027: всегда вместе')\n`;
+  const tag=document.createElement('div');tag.textContent='🐍 anya.py';tag.style.cssText='position:fixed;left:90px;bottom:calc(111px + env(safe-area-inset-bottom,0px));font:12px/18px monospace;color:#ddd;z-index:2';document.body.appendChild(tag);
+  let n=0;setInterval(()=>{n=(n+1)%(code.length+30);pre.textContent=code.slice(0,n).split('\n').slice(-5).join('\n')+'▌'},70);
+  const col=['#ffd166','#ff6b81','#7fe7ff','#d3a6ff','#fff'];
+  const pick=a=>a[Math.random()*a.length|0];
+  let rk=[],parts=[],last=0,t0=0;
+  const launch=(px,py)=>rk.push({x:px,y:H,ty:py,k:pick(col)});
+  function boom(r){
+    const ch=pick(['✦','*','♥','•']);
+    for(let i=0;i<140;i++){const g=Math.random()*6.283,v=(i<95?1+Math.random()*.1:Math.random()*.75)*Math.min(8,W/65);
+      parts.push({x:r.x,y:r.y,dx:Math.cos(g)*v,dy:Math.sin(g)*v,l:150+Math.random()*50,k:i%7?r.k:'#fff',ch})}
+  }
+  c.onpointerdown=e=>launch(e.clientX,e.clientY);
+  const words='сновымгодоманя',N=1000,pts=[];
+  for(let i=0;i<N;i++){const h=Math.sqrt((i+.5)/N);pts.push({h,a:i*2.39996,r:h*(.62+.38*((h*6)%1)),ch:words[i%words.length]})}
+  for(let i=0;i<110;i++){const h=.08+.9*i/110;pts.push({h,a:h*38,r:h*1.04,lamp:i})}
+  function draw(t){
+    y.globalCompositeOperation='destination-out';y.fillStyle='rgba(0,0,0,.2)';y.fillRect(0,0,W,H);
+    y.globalCompositeOperation='source-over';y.textAlign='center';y.textBaseline='middle';
+    if(t-last>1100){last=t;const n=Math.random()<.4?3:1;for(let i=0;i<n;i++)launch(W*(n>1?.18+i*.32:.15+Math.random()*.7),H*(.12+Math.random()*.28))}
+    for(const r of rk){r.y-=Math.max(3,(r.y-r.ty)*.05);y.fillStyle=r.k;y.font='16px monospace';y.fillText('✦',r.x,r.y);if(r.y<=r.ty+4){r.done=1;boom(r)}}
+    rk=rk.filter(r=>!r.done);
+    parts=parts.filter(p=>p.l>0);
+    y.font='bold 19px monospace';
+    for(const p of parts){p.x+=p.dx;p.y+=p.dy;p.dx*=.965;p.dy=p.dy*.965+.025;p.l--;
+      y.globalAlpha=Math.min(1,p.l/60)*(p.l<60&&Math.random()<.3?.2:1);y.fillStyle=p.k;y.fillText(p.ch,p.x,p.y)}
+    y.globalAlpha=1;
+    x.clearRect(0,0,W,H);x.textAlign='center';x.textBaseline='middle';
+    const th=Math.min(H*.46,500),R=Math.min(W*.42,th*.44),top=H*.14,spin=t/2600;
+    for(const p of pts){const a=p.a+spin;p.z=Math.sin(a);p.px=W/2+Math.cos(a)*p.r*R;p.py=top+p.h*th+p.z*p.r*R*.18}
+    pts.sort((m,n)=>m.z-n.z);
+    x.fillStyle=x.shadowColor='#4a0718';x.shadowBlur=14;x.globalAlpha=1;
+    x.beginPath();x.moveTo(W/2,top-6);x.lineTo(W/2+R*1.02,top+th);x.quadraticCurveTo(W/2,top+th+R*.3,W/2-R*1.02,top+th);x.fill();
+    for(const p of pts){const d=(p.z+1)/2;x.globalAlpha=.4+.6*d;
+      if(p.lamp!==undefined){const k=col[(p.lamp+Math.floor(t/300))%4];x.fillStyle=k;x.shadowColor=k;x.shadowBlur=12;x.font=(9+9*d)+'px serif';x.fillText('●',p.px,p.py)}
+      else{x.shadowBlur=0;x.fillStyle=d>.75?'#8dffb8':d>.4?'#3fcf7f':'#1f8a58';x.font='bold '+(9+6*d)+'px monospace';x.fillText(p.ch,p.px,p.py)}}
+    x.globalAlpha=1;x.fillStyle='#ffd166';x.shadowColor='#ffd166';x.shadowBlur=18+10*Math.sin(t/250);
+    x.font='bold 11px monospace';
+    for(let i=0;i<10;i++){const a=i*.6283-1.5708,m=i%2?12:30;for(let j=0;j<=m;j+=6)x.fillText('★',W/2+Math.cos(a)*j,top-18+Math.sin(a)*j)}
+    x.shadowBlur=0;x.font='bold 13px monospace';
+    for(let r=0;r<5;r++)for(let i=0;i<6;i++){const g=i*1.047+spin*2+r*.4,d=(Math.sin(g)+1)/2;
+      x.globalAlpha=.35+.65*d;x.fillStyle=(r+Math.floor(t/200))%5?'#c98b5a':'#ffd9a8';x.fillText('|',W/2+Math.cos(g)*R*.16,top+th+R*.2+r*11)}
+    x.globalAlpha=1;
+    t0=t0||t;const love='я люблю тебя',k=Math.floor((t-t0)/220)%(love.length+22),txt=love.slice(0,k);
+    x.font='700 '+Math.min(48,W/9)+'px Nunito,sans-serif';
+    const w=x.measureText(love).width,ly=Math.min(H-164,top+th+R*.2+80),shift=(t/900)%1;
+    const gr=x.createLinearGradient(W/2-w+shift*w,0,W/2+w+shift*w,0);
+    ['#fff','#ff8fab','#ffd166','#ff8fab','#fff'].forEach((c,i)=>gr.addColorStop(i/4,c));
+    x.textAlign='left';x.fillStyle=gr;x.shadowColor='#ff6b81';x.shadowBlur=16;
+    x.fillText(txt,W/2-w/2,ly);
+    if(Math.floor(t/450)%2)x.fillText('|',W/2-w/2+x.measureText(txt).width+2,ly);
+    x.shadowBlur=0;x.textAlign='center';
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+}
+</script>
+<div class="fr"><b>❄</b><b>❄</b><b>❄</b><b>❄</b></div>
+<script>
+for(let i=0;i<34;i++){const e=document.createElement('span');e.className='sn';e.textContent=['❄','✦','•','❅'][i%4];e.style.cssText=`left:${Math.random()*100}%;font-size:${8+Math.random()*14}px;opacity:${.25+Math.random()*.5};animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*16}s`;document.body.appendChild(e)}
+for(const [x,y] of [[8,16],[86,12],[12,82],[84,84]]){const e=document.createElement('span');e.textContent='✨';e.style.cssText=`position:fixed;left:${x}%;top:${y}%;font-size:22px;pointer-events:none;animation:tw 1.8s infinite alternate`;document.body.appendChild(e)}
+</script>
+</body>
+</html>
